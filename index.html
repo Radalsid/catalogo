@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo 3D - Experiencia Digital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Particles -->
+    <div class="particles-container">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <div class="logo-3d">
+                    <i class="fas fa-cube"></i>
+                    <span>3D Store</span>
+                </div>
+            </div>
+            <div class="nav-menu">
+                <button class="nav-btn active" onclick="showAllProducts()">
+                    <i class="fas fa-th"></i>
+                    <span>Todos</span>
+                </button>
+                <button class="nav-btn" onclick="filterByCategory('electronics')">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>Tech</span>
+                </button>
+                <button class="nav-btn" onclick="filterByCategory('clothing')">
+                    <i class="fas fa-tshirt"></i>
+                    <span>Moda</span>
+                </button>
+                <button class="nav-btn" onclick="filterByCategory('home')">
+                    <i class="fas fa-home"></i>
+                    <span>Hogar</span>
+                </button>
+                <button class="nav-btn" onclick="filterByCategory('books')">
+                    <i class="fas fa-book"></i>
+                    <span>Libros</span>
+                </button>
+            </div>
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Buscar productos..." onkeyup="searchProducts()">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        <span class="gradient-text">Descubre</span>
+                        <br>el Futuro del Comercio
+                    </h1>
+                    <p class="hero-subtitle">Explora nuestra colección en 3D con la tecnología más avanzada</p>
+                    <button class="cta-btn" onclick="showAllProducts()">
+                        <i class="fas fa-rocket"></i>
+                        <span>Explorar Ahora</span>
+                    </button>
+                </div>
+                <div class="hero-visual">
+                    <div class="floating-card">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats">
+            <div class="stat-card">
+                <i class="fas fa-shopping-cart"></i>
+                <h3>500+</h3>
+                <p>Productos</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-users"></i>
+                <h3>10K+</h3>
+                <p>Clientes</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-star"></i>
+                <h3>4.9</h3>
+                <p>Calificación</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-shipping-fast"></i>
+                <h3>24h</h3>
+                <p>Envío</p>
+            </div>
+        </section>
+
+        <!-- Filters -->
+        <section class="filters">
+            <div class="filter-group">
+                <label for="sort-select">Ordenar por:</label>
+                <div class="select-wrapper">
+                    <select id="sort-select" onchange="sortProducts()">
+                        <option value="name">Nombre</option>
+                        <option value="price-low">Precio: Menor a Mayor</option>
+                        <option value="price-high">Precio: Mayor a Menor</option>
+                        <option value="rating">Calificación</option>
+                    </select>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+            <div class="filter-group">
+                <label for="price-range">Rango de precio:</label>
+                <div class="range-container">
+                    <input type="range" id="price-range" min="0" max="1000" value="1000" oninput="filterByPrice()">
+                    <span id="price-value">$1000</span>
+                </div>
+            </div>
+            <div class="view-toggle">
+                <button class="view-btn active" onclick="setViewMode('grid')">
+                    <i class="fas fa-th"></i>
+                </button>
+                <button class="view-btn" onclick="setViewMode('list')">
+                    <i class="fas fa-list"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Products Grid -->
+        <section class="products-section">
+            <div class="products-grid" id="products-grid">
+                <!-- Los productos se cargarán dinámicamente -->
+            </div>
+        </section>
+
+        <!-- Pagination -->
+        <section class="pagination">
+            <button class="page-btn" onclick="previousPage()">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <div class="page-numbers" id="page-numbers">
+                <!-- Números de página se generarán dinámicamente -->
+            </div>
+            <button class="page-btn" onclick="nextPage()">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </section>
+    </main>
+
+    <!-- Product Modal -->
+    <div class="modal" id="product-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </span>
+            <div class="modal-body">
+                <div class="product-detail">
+                    <div class="product-image-3d">
+                        <div class="image-container" id="modal-image">
+                            <!-- Imagen 3D -->
+                        </div>
+                        <div class="image-controls">
+                            <button class="control-btn" onclick="rotateImage('left')">
+                                <i class="fas fa-undo"></i>
+                            </button>
+                            <button class="control-btn" onclick="rotateImage('right')">
+                                <i class="fas fa-redo"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-header">
+                            <span class="product-category" id="modal-category"></span>
+                            <h2 id="modal-title"></h2>
+                        </div>
+                        <p id="modal-description"></p>
+                        <div class="price-info">
+                            <span class="price" id="modal-price"></span>
+                            <span class="original-price" id="modal-original-price"></span>
+                            <span class="discount-badge" id="modal-discount"></span>
+                        </div>
+                        <div class="rating">
+                            <div class="stars" id="modal-stars"></div>
+                            <span id="modal-rating"></span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="buy-btn primary">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span>Comprar Ahora</span>
+                            </button>
+                            <button class="buy-btn secondary">
+                                <i class="fas fa-heart"></i>
+                                <span>Favoritos</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-brand">
+                    <div class="logo-3d">
+                        <i class="fas fa-cube"></i>
+                        <span>3D Store</span>
+                    </div>
+                    <p>La experiencia de compra del futuro</p>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Contacto</h4>
+                <p><i class="fas fa-phone"></i> +1 234 567 890</p>
+                <p><i class="fas fa-envelope"></i> info@3dstore.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Tech Street, Digital City</p>
+            </div>
+            <div class="footer-section">
+                <h4>Síguenos</h4>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Newsletter</h4>
+                <div class="newsletter">
+                    <input type="email" placeholder="Tu email">
+                    <button><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 3D Store. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html> 
